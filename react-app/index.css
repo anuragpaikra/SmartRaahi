@@ -1,0 +1,759 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --tertiary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --accent-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --light-primary: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  --light-secondary: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  --light-accent: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+}
+
+/* Transportation-themed Animations */
+@keyframes busRoute {
+  0% {
+    transform: translateX(-100%) translateY(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(50%) translateY(-20px);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) translateY(0px);
+    opacity: 0;
+  }
+}
+
+@keyframes trafficFlow {
+  0% {
+    transform: translateY(100%) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(80%) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(20%) scale(1);
+  }
+  100% {
+    transform: translateY(-100%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes roadNetwork {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+}
+
+@keyframes busStop {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes routeMarker {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatingElements {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-40px) rotate(10deg);
+  }
+  75% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes morphingGradient {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    background: linear-gradient(45deg, #e8f5e8, #c8e6c9);
+  }
+  25% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    background: linear-gradient(90deg, #fff3e0, #ffcc02);
+  }
+  50% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    background: linear-gradient(135deg, #e3f2fd, #2196f3);
+  }
+  75% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    background: linear-gradient(180deg, #f3e5f5, #9c27b0);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-30px) translateX(20px) scale(1.2);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(15px) translateX(-15px) scale(0.8);
+    opacity: 0.5;
+  }
+}
+
+@keyframes waveAnimation {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes professionalPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes geometricRotation {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(90deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1);
+  }
+  75% {
+    transform: rotate(270deg) scale(0.9);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes shimmerEffect {
+  0% {
+    transform: translateX(-100%) skewX(-10deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-10deg);
+  }
+}
+
+/* Animation Classes */
+.animate-fadeIn {
+  animation: fadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slideInFromLeft {
+  animation: slideInFromLeft 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slideInFromRight {
+  animation: slideInFromRight 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-floatingElements {
+  animation: floatingElements 6s ease-in-out infinite;
+}
+
+.animate-morphingGradient {
+  animation: morphingGradient 8s ease-in-out infinite;
+}
+
+.animate-particleFloat {
+  animation: particleFloat 4s ease-in-out infinite;
+}
+
+.animate-professionalPulse {
+  animation: professionalPulse 3s ease-in-out infinite;
+}
+
+.animate-geometricRotation {
+  animation: geometricRotation 20s linear infinite;
+}
+
+.animate-gradientShift {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+.animate-shimmerEffect {
+  animation: shimmerEffect 2s ease-in-out infinite;
+}
+
+.animate-busRoute {
+  animation: busRoute 8s linear infinite;
+}
+
+.animate-trafficFlow {
+  animation: trafficFlow 6s linear infinite;
+}
+
+.animate-busStop {
+  animation: busStop 4s ease-in-out infinite;
+}
+
+.animate-routeMarker {
+  animation: routeMarker 3s ease-in-out infinite;
+}
+
+/* Professional Color Schemes */
+.bg-punjab-orange {
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+}
+
+.bg-punjab-blue {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.bg-punjab-green {
+  background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+}
+
+/* Enhanced Scrollbar for Light Theme */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+/* Professional Glass Morphism for Light Theme */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent
+  );
+  animation: shimmerEffect 4s ease-in-out infinite;
+}
+
+/* Premium Text Gradients for Light Theme */
+.text-punjab-gradient {
+  background: linear-gradient(135deg, #1565c0, #e53935, #ff9800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.text-premium-gradient {
+  background: linear-gradient(135deg, #3f51b5 0%, #2196f3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-tech-gradient {
+  background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ultra Professional Light Background */
+.professional-bg {
+  position: relative;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(33, 150, 243, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 152, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(76, 175, 80, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(156, 39, 176, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(244, 67, 54, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, 
+      #fafafa 0%, 
+      #f5f5f5 15%, 
+      #eeeeee 30%, 
+      #e8f5e8 45%, 
+      #e3f2fd 60%, 
+      #fff3e0 75%, 
+      #f3e5f5 90%, 
+      #fafafa 100%
+    );
+  overflow: hidden;
+}
+
+.professional-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 30%, rgba(33, 150, 243, 0.02) 50%, transparent 70%),
+    linear-gradient(-45deg, transparent 30%, rgba(255, 152, 0, 0.02) 50%, transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 100px,
+      rgba(0, 0, 0, 0.01) 100px,
+      rgba(0, 0, 0, 0.01) 101px
+    );
+  animation: patternFlow 40s linear infinite;
+  pointer-events: none;
+}
+
+.professional-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(1px 1px at 25% 25%, rgba(33, 150, 243, 0.15), transparent),
+    radial-gradient(2px 2px at 50% 50%, rgba(255, 152, 0, 0.12), transparent),
+    radial-gradient(1px 1px at 75% 75%, rgba(76, 175, 80, 0.15), transparent),
+    radial-gradient(2px 2px at 80% 20%, rgba(156, 39, 176, 0.12), transparent),
+    radial-gradient(1px 1px at 20% 80%, rgba(244, 67, 54, 0.15), transparent);
+  background-size: 300px 300px, 200px 200px, 250px 250px, 400px 400px, 350px 350px;
+  animation: starField 60s linear infinite;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Transportation Route Lines */
+.route-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.route-lines svg {
+  width: 100%;
+  height: 100%;
+}
+
+.route-path {
+  fill: none;
+  stroke: rgba(33, 150, 243, 0.3);
+  stroke-width: 2;
+  stroke-dasharray: 10, 5;
+  animation: roadNetwork 15s linear infinite;
+}
+
+/* Enhanced Background Animations */
+@keyframes patternFlow {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50px) translateY(-30px) rotate(1deg);
+  }
+}
+
+@keyframes starField {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateX(30px) translateY(-20px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateX(-20px) translateY(40px);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translateX(-40px) translateY(-30px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+    opacity: 0.3;
+  }
+}
+
+/* Floating Transportation Elements */
+.floating-geometry {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-geometry::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: var(--light-primary);
+  opacity: 0.3;
+  animation: morphingGradient 12s ease-in-out infinite;
+}
+
+.floating-geometry::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--light-secondary);
+  opacity: 0.4;
+  animation: geometricRotation 15s linear infinite reverse;
+  top: 50px;
+  left: 50px;
+}
+
+/* Bus Route Animation Elements */
+.bus-route-element {
+  position: absolute;
+  width: 40px;
+  height: 20px;
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  border-radius: 10px;
+  opacity: 0.7;
+  animation: busRoute 10s linear infinite;
+}
+
+.traffic-element {
+  position: absolute;
+  width: 8px;
+  height: 20px;
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  border-radius: 4px;
+  opacity: 0.6;
+  animation: trafficFlow 8s linear infinite;
+}
+
+/* Professional Card Enhancements for Light Theme */
+.premium-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(33, 150, 243, 0.3), transparent);
+  animation: shimmerEffect 3s ease-in-out infinite;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(33, 150, 243, 0.2);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.12),
+    0 0 40px rgba(33, 150, 243, 0.15);
+}
+
+/* Stealth Codex Enhanced Branding for Light Theme */
+.stealth-badge {
+  background: linear-gradient(135deg, #37474f, #263238, #37474f);
+  border: 1px solid #78909c;
+  backdrop-filter: blur(15px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stealth-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmerEffect 4s ease-in-out infinite;
+}
+
+.stealth-text {
+  background: linear-gradient(135deg, #ffffff, #e5e5e5, #cccccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+/* Professional Button Enhancements */
+.professional-button {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 16px;
+  padding: 16px 32px;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(33, 150, 243, 0.2);
+}
+
+.professional-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmerEffect 2s ease-in-out infinite;
+}
+
+.professional-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 12px 32px rgba(33, 150, 243, 0.3);
+}
+
+/* Enhanced Status Indicators */
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+  animation: professionalPulse 2s ease-in-out infinite;
+}
+
+.status-indicator::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.3;
+  animation: professionalPulse 2s ease-in-out infinite reverse;
+}
+
+/* Professional Typography for Light Theme */
+.professional-heading {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #1a1a1a;
+}
+
+.professional-body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+/* Enhanced Interactive Elements */
+.interactive-element {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.interactive-element:hover {
+  transform: translateY(-2px);
+  filter: brightness(105%);
+}
+
+.interactive-element:active {
+  transform: translateY(0);
+  filter: brightness(95%);
+}
+
+/* Transportation Elements Positioning */
+.bus-elements {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.route-markers {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #ff9800, #f57c00);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: routeMarker 4s ease-in-out infinite;
+}
+
+.bus-stop-marker {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  border-radius: 4px;
+  opacity: 0.7;
+  animation: busStop 5s ease-in-out infinite;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .professional-bg::before,
+  .professional-bg::after {
+    animation-duration: 60s;
+  }
+  
+  .floating-geometry {
+    display: none;
+  }
+  
+  .premium-card {
+    backdrop-filter: blur(15px);
+  }
+  
+  .bus-route-element,
+  .traffic-element {
+    display: none;
+  }
+}
+
+/* High Performance Mode */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
